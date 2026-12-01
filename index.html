@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>interior design deco switch — Kiroween 2026</title>
+</head>
+<body>
+  <header>
+    <h1>Deco Switch</h1>
+    <p>一键换掉整套软装方案 · Three.js 客厅 + 规则引擎 + LLM agent（OpenRouter 直连）</p>
+  </header>
+  <main>
+    <div id="view" aria-label="3D 客厅，可拖动旋转、滚轮缩放"></div>
+    <aside>
+      <section class="panel">
+        <h2>■ 内置方案（点卡片即换）</h2>
+        <div id="scheme-cards"></div>
+        <p class="hint">切换在 1 秒内整套完成：墙、地面、沙发、窗帘、地毯、灯、饰品一次全换。</p>
+      </section>
+      <section class="panel">
+        <h2>■ 一句话换方案</h2>
+        <input id="prompt" type="text" placeholder="比如：暖一点的日式原木风" />
+        <button class="action secondary" id="rule-generate" type="button">规则引擎生成</button>
+        <input id="or-key" type="password" placeholder="OpenRouter API key（粘贴一次，只存本机浏览器）" autocomplete="off" />
+        <input id="or-model" type="text" value="openai/gpt-4o-mini" aria-label="OpenRouter 模型" />
+        <button class="action" id="ai-generate" type="button">AI 生成</button>
+        <p class="hint">AI 经 OpenRouter 直连：key 只存在本机 localStorage，不进代码、不进仓库，删掉输入框内容即清除；不填 key 点 AI 生成会提示并用规则方案兜底。模型返回先校验再上屏，坏结果绝不刷进 3D 视图。Kiro agent hooks 是 IDE/CLI 内的自动化，静态网页调不到（见 design.md）。</p>
+      </section>
+      <section class="panel">
+        <h2>■ 状态</h2>
+        <p id="status">加载中……</p>
+        <button class="action" id="revert" type="button" disabled>← 换回上一个方案</button>
+      </section>
+    </aside>
+  </main>
+  <footer>Frankenstein 赛道：Three.js 渲染器 + 老派配色规则引擎 + 现代 LLM agent，只通过一份 Scheme JSON 对话。V1 原型，无后端、无登录。</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

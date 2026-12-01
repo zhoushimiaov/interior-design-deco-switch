@@ -1,0 +1,1 @@
+{"hooks":[{"action":{"command":"npm test","type":"command"},"description":"Run the unit tests whenever a source or test file is saved (dev-time Kiro hook; it does not run inside the deployed web app).","matcher":"^(src|test)/.*\\.js$","name":"test-on-save","trigger":"PostFileSave"}],"version":"v1"}

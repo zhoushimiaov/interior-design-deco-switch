@@ -1,0 +1,11 @@
+# 通用忽略项（技术栈定后再补）
+.DS_Store
+*.log
+.env
+.env.*
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
